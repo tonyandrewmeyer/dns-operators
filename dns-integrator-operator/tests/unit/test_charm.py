@@ -141,3 +141,20 @@ def test_config_changed_with_multiple_integrations(base_state):
             out.get_relation(relation.id).local_app_data.get("dns_entries")  # type: ignore
         )
         assert [request["host_label"] for request in requests_data] == ["foo"]
+
+
+@pytest.mark.parametrize("leader", [True, False])
+def test_namespace_secret_created_by_leader_only(base_state, leader):
+    """
+    arrange: prepare a state with no namespace secret
+    act: run start
+    assert: only the leader unit creates the namespace secret, as only the
+        leader can create an application owned secret
+    """
+    base_state["relations"] = []
+    base_state["leader"] = leader
+    state = ops.testing.State(**base_state)
+
+    context = ops.testing.Context(charm_type=DnsIntegratorCharm)
+    out = context.run(context.on.start(), state)
+    assert len(out.secrets) == (1 if leader else 0)

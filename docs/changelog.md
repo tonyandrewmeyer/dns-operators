@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each revision is versioned by the date of the revision.
 
+## 2026-11-21
+
+- fix: Only the leader unit of the DNS integrator charm creates the namespace secret. Previously, every unit tried to create it, so a non-leader unit failed with "ERROR this unit is not the leader".
+
 ## 2026-10-21
 
 - docs(chore): Moved the "Project architecture" page from Explanation to Reference, and updated the target.
